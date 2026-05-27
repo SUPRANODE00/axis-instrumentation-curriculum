@@ -1,12 +1,20 @@
 # Axis Instrumentation Curriculum
-## Dynamics of Isolated Source Instrumentation and Kinetic Coupling
 
-### Mission Statement
-Enabling precision instrumentation to bridge the gap between digital throughput and kinetic phenomena through the instrumentation of time-oscillation during islanding/suspension events.
+## Overview
+This repository provides a high-fidelity environment for experimentation with the **Medium-Source Model**. It includes automated telemetry aggregation, kinetic modulation calculation, and visual transient response analysis.
 
-### Modules
-1. Foundations of Grounding
-2. Isolation Techniques
-3. Instrumentation of Transients
-4. The Medium-Source Model
-5. Capstone Project
+## Pipeline Automation
+The project is orchestrated via a `Makefile`. To run the full validation and analysis suite, simply use:
+
+```bash
+make
+```
+
+## Module Structure
+- `/labs/lab_02_kinetic_throughput_bench/`: Core analysis scripts.
+- `/assets/data_logs/`: Telemetry inputs and generated graph outputs.
+- `/docs/`: Pedagogical modules for thesis analysis.
+- `/tests/`: Automated unit tests for mathematical verification.
+
+## Grading & Analysis
+Students are expected to identify the "Islanding" signature in `kappa_fluctuation.png`. Refer to `/docs/module_5_kinetic_islanding_response.md` for specific criteria.
