@@ -1,5 +1,8 @@
 # Axis Instrumentation Curriculum
 
+<img src="blob:chrome-untrusted://media-app/10483be1-2f91-4201-a407-79385d2886a6" alt="Gemini_Generated_Image_nbzudunbzudunbzu.png"/>
+
+
 ## Overview
 This repository provides a high-fidelity environment for experimentation with the **Medium-Source Model**. It includes automated telemetry aggregation, kinetic modulation calculation, and visual transient response analysis.
 
