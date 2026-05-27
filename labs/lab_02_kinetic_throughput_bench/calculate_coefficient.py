@@ -6,6 +6,10 @@ LOG_FILE = 'assets/data_logs/master_telemetry.log'
 OUTPUT_GRAPH = 'assets/data_logs/kappa_fluctuation.png'
 NORM_CONSTANT = 0.0185 
 
+def calculate_kappa(phi):
+    """Calculates the Kinetic Modulation Coefficient."""
+    return phi * NORM_CONSTANT
+
 def process_data():
     # 1. Ensure the output directory exists
     os.makedirs(os.path.dirname(OUTPUT_GRAPH), exist_ok=True)
@@ -26,7 +30,7 @@ def process_data():
             parts = line.split(':')
             timestamp = parts[0]
             phi = float(parts[1])
-            kappa = phi * NORM_CONSTANT
+            kappa = calculate_kappa(phi)
             
             timestamps.append(timestamp)
             kappas.append(kappa)
