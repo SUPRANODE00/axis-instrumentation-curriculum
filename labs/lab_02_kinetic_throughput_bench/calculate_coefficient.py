@@ -1,38 +1,56 @@
 import os
+import matplotlib.pyplot as plt
 
+# Configuration
 LOG_FILE = 'assets/data_logs/master_telemetry.log'
-# Normalization constant for kinetic conversion (based on system throughput)
+OUTPUT_GRAPH = 'assets/data_logs/kappa_fluctuation.png'
 NORM_CONSTANT = 0.0185 
 
-def calculate_kinetic_coefficient():
+def process_data():
+    # 1. Ensure the output directory exists
+    os.makedirs(os.path.dirname(OUTPUT_GRAPH), exist_ok=True)
+
     if not os.path.exists(LOG_FILE):
-        print(f"Error: {LOG_FILE} not found. Run aggregation first.")
+        print(f"Error: {LOG_FILE} not found. Please run aggregation first.")
         return
 
-    try:
-        with open(LOG_FILE, 'r') as f:
-            lines = f.readlines()
+    # 2. Parse the data
+    with open(LOG_FILE, 'r') as f:
+        lines = f.readlines()
+    
+    timestamps = []
+    kappas = []
+    
+    for line in lines:
+        if ':' in line:
+            parts = line.split(':')
+            timestamp = parts[0]
+            phi = float(parts[1])
+            kappa = phi * NORM_CONSTANT
             
-        # Parse oscillation values (phi) from the second column
-        values = [float(line.split(':')[1]) for line in lines if ':' in line]
-        
-        if not values:
-            print("No valid telemetry data found.")
-            return
+            timestamps.append(timestamp)
+            kappas.append(kappa)
+    
+    if not kappas:
+        print("No valid data points found to process.")
+        return
 
-        # Calculate Mean Throughput Density (phi)
-        phi_avg = sum(values) / len(values)
-        
-        # Calculate Kinetic Modulation Coefficient (kappa)
-        # Formula: kappa = phi * NORM_CONSTANT
-        kappa = phi_avg * NORM_CONSTANT
-        
-        print(f"--- Axis Instrumentation Analysis ---")
-        print(f"Mean Throughput (phi): {phi_avg:.2f}")
-        print(f"Kinetic Modulation Coefficient (kappa): {kappa:.4f}")
-        
-    except Exception as e:
-        print(f"Calculation Error: {e}")
+    # 3. Output Analysis
+    phi_avg = sum([k / NORM_CONSTANT for k in kappas]) / len(kappas)
+    print(f"--- Axis Instrumentation Analysis ---")
+    print(f"Mean Throughput (phi): {phi_avg:.2f}")
+    print(f"Kinetic Modulation Coefficient (kappa): {kappas[-1]:.4f}")
+
+    # 4. Generate Graph
+    plt.figure(figsize=(10, 5))
+    plt.plot(timestamps, kappas, marker='o', linestyle='-', color='b')
+    plt.title('Kinetic Modulation Coefficient (kappa) over Time')
+    plt.xlabel('Sync Timestamp')
+    plt.ylabel('kappa')
+    plt.grid(True)
+    
+    plt.savefig(OUTPUT_GRAPH)
+    print(f"Graph successfully saved to {OUTPUT_GRAPH}")
 
 if __name__ == "__main__":
-    calculate_kinetic_coefficient()
+    process_data()
